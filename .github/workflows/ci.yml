@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_DATABASE: propintel_test, MYSQL_USER: propintel, MYSQL_PASSWORD: propintel_pw, MYSQL_ROOT_PASSWORD: root }
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: pip install -r backend/requirements-dev.txt
+      - name: tests on SQLite
+        working-directory: backend
+        run: python -m pytest -q
+      - name: tests on MySQL (schema built by Alembic)
+        working-directory: backend
+        env: { TEST_DATABASE_URL: "mysql+pymysql://propintel:propintel_pw@127.0.0.1:3306/propintel_test?charset=utf8mb4" }
+        run: python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for f in frontend/src/js/*.js; do node --check $f; done

@@ -1,0 +1,7 @@
+# AI & retrieval workflows
+**Embeddings** — default `hash`: deterministic feature hashing (words, bigrams, char-trigrams + a small real-estate synonym map). It is offline and fast but mostly *lexical*; set `EMBEDDING_BACKEND=sentence-transformers` (or `gemini`) for real semantic recall, then `POST /rag/reindex`.
+**Retrieval** — semantic (Chroma/FAISS) + keyword (MySQL FULLTEXT, BM25 fallback) fused by RRF, metadata filters (kind, property, document, doc type), tenant + ABAC filtering, lexical (or cross-encoder) reranking. Evidence score = relevance × provenance/freshness weights, so irrelevant chunks can never score high.
+**Answering** — if best evidence < `RAG_MIN_EVIDENCE_SCORE` → *“insufficient evidence”* (no LLM call). Otherwise Gemini/Groq answer from numbered evidence only; numbers not present in evidence trigger the extractive fallback. Without any key the system runs in *extractive mode* (quotes the evidence with citations). Stale evidence (> `FRESHNESS_DAYS`) is flagged.
+**Quality loop** — `POST /rag/evaluate` computes recall@k and MRR for labelled queries; use it before/after changing embeddings.
+**Agents** — see ARCHITECTURE.md. 7 agents: property analyst, entity resolution (approval-gated), conflict detection, document intelligence, data quality, portfolio insights, report generation.
+**MCP** — tools: search_properties, get_property, list_conflicts, ask_question, search_documents, data_quality_summary, create_review_task (write: token scope + human approval). Rate limit 60/min/token; every call audited.

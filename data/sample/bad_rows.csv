@@ -1,0 +1,6 @@
+source,address,city,property_type,rent,area_sqft,occupancy,owner,updated_at
+CRM,21 Garden Road,Jaipur,Apartment,18000,750,Occupied,S Gupta,2026-11-20
+,,Jaipur,Apartment,9000,500,Vacant,X,2026-11-20
+CRM,23 Garden Road,Jaipur,Apartment,not-a-number,600,Occupied,Y,2026-11-20
+CRM,24 Garden Road,Jaipur,Apartment,12000,-50,Occupied,Z,2026-11-20
+CRM,25 Garden Road,Jaipur,Apartment,15000,700,Occupied,W,32/13/2026

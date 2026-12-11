@@ -1,0 +1,17 @@
+source,source_record_id,address,city,property_type,rent,area_sqft,occupancy,owner,updated_at
+CRM,CRM-1001,12 Main Street Apt 4,Jaipur,Apartment,25000,1100,Occupied,Raj Sharma,2026-11-28T10:00:00+05:30
+PropertyManager,PM-778,12 Main St Apartment 4,Jaipur,Apartment,27000,1100,Occupied,Raj Sharma,2026-11-20T10:00:00+05:30
+Lease,LEASE-44,12 Main Street Apt 4,Jaipur,Apartment,25000,1080,Occupied,Raj Sharma,2026-10-01T10:00:00+05:30
+ExternalAPI,EXT-901,12 Main St Apt 4,Jaipur,Residential,25000,1100,Vacant,R. Sharma,2026-08-01T10:00:00+05:30
+CRM,CRM-1002,44 Lake View Road,Jaipur,Villa,65000,2400,Vacant,Meera Singh,2026-11-25T10:00:00+05:30
+PropertyManager,PM-779,44 Lake View Rd,Jaipur,Villa,65000,2400,Occupied,Meera Singh,2026-11-24T10:00:00+05:30
+Lease,LEASE-45,44 Lake View Road,Jaipur,Villa,62000,2400,Occupied,Meera Singh,2026-09-01T10:00:00+05:30
+CRM,CRM-1003,8 Industrial Area Phase 2,Jaipur,Commercial,90000,5000,Occupied,Northstar LLP,2026-11-26T10:00:00+05:30
+PropertyManager,PM-780,8 Industrial Area Phase II,Jaipur,Warehouse,90000,5200,Occupied,Northstar LLP,2026-11-26T10:00:00+05:30
+ExternalAPI,EXT-902,8 Industrial Area Phase 2,Jaipur,Commercial,95000,5000,Occupied,Northstar LLP,2026-07-01T10:00:00+05:30
+CRM,CRM-1004,77 Park Avenue,Delhi,Office,120000,3200,Occupied,Urban Assets,2026-11-29T10:00:00+05:30
+PropertyManager,PM-781,77 Park Ave,Delhi,Office,120000,3200,Occupied,Urban Assets,2026-11-29T10:00:00+05:30
+CRM,CRM-1005,5 Green Residency,Ajmer,Apartment,18000,850,Vacant,Anil Jain,2026-11-27T10:00:00+05:30
+Lease,LEASE-46,5 Green Residency,Ajmer,Apartment,18000,850,Occupied,Anil Jain,2026-10-01T10:00:00+05:30
+CRM,CRM-1006,21 Tech Park Tower B,Jaipur,Office,150000,4100,Occupied,Tech Park Pvt Ltd,2026-11-28T10:00:00+05:30
+ExternalAPI,EXT-903,21 Tech Park Twr B,Jaipur,Office,150000,4100,Occupied,Tech Park Private Limited,2026-05-01T10:00:00+05:30

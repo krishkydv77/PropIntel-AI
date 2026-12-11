@@ -1,0 +1,9 @@
+# Data governance
+* **Conflict policy** — newer/higher/more frequent never wins automatically. Candidates are scored with source authority (field-specific priority overrides), evidence quality (document-backed ≈ 0.95), recency, reliability; the score is an *advisory* explanation. A human decides; **high/critical** conflicts need a second approver (`require_approval_high_conflicts`, default on). Nobody approves their own request.
+* **Provenance** — each trusted value stores source, record, method (`single_source`, `source_agreement`, `manual_resolution`), confidence, deciding user and time; `GET /governance/lineage/{property}` shows file → row → record → value.
+* **Approvals** — conflict resolution, merges (optional), deletions (default on), agent merge proposals, MCP write proposals. Policies live in organization settings.
+* **SLA & escalation** — due date from severity (`sla_hours`); overdue items are escalated (priority raised, admins notified) by `POST /governance/escalate` or the Celery beat job.
+* **Retention** — `organizations.retention_days`: AI conversations, read notifications, closed tasks and quality snapshots older than the window are removed (`POST /governance/retention/run`, daily Celery job). **Audit records are never removed by retention.**
+* **Deletion workflow** — documents, imports, properties are removed only through a deletion request (reason + approval); documents delete files, pages, extractions, chunks and vectors.
+* **Audit** — actor, organization, resource, action, outcome, correlation id, details; hash-chained, written after commit (see SECURITY.md for the trade-off), DB triggers block UPDATE/DELETE, `GET /audit/verify`, CSV export is itself audited.
+* **Compliance report** — `GET /governance/compliance`: chain integrity, approvals, denied actions, overdue tasks, access review (roles, MFA, last login).

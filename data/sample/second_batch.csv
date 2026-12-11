@@ -1,0 +1,4 @@
+source,address,city,property_type,rent,area_sqft,occupancy,owner,updated_at
+ERP,12 Main Street Apt 4,Jaipur,Apartment,26500,1080,Occupied,Raj Sharma,2026-12-01
+CRM,7 Residency Road,Ajmer,Office,40000,1500,Occupied,Mehta Estates Pvt Ltd,2026-12-01
+PropertyManager,7 Residency Road,Ajmer,Office,40000,1500,Occupied,Mehta Estates Private Limited,2026-12-02

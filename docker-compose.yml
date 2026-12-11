@@ -1,0 +1,49 @@
+# docker compose up --build        -> http://localhost:8000      (add --profile monitoring for Prometheus on :9090)
+services:
+  mysql:
+    image: mysql:8.4
+    environment: { MYSQL_DATABASE: propintel, MYSQL_USER: propintel, MYSQL_PASSWORD: propintel_pw, MYSQL_ROOT_PASSWORD: root_pw }
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--innodb-ft-min-token-size=2"]
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pw"], interval: 5s, timeout: 5s, retries: 30 }
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20 }
+  chroma:
+    image: chromadb/chroma:latest
+    volumes: [chroma_data:/data]
+    environment: { IS_PERSISTENT: "TRUE", ANONYMIZED_TELEMETRY: "FALSE" }
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: mysql+pymysql://propintel:propintel_pw@mysql:3306/propintel?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      JOB_BACKEND: celery
+      CHROMA_HOST: chroma
+    ports: ["8000:8000"]
+    depends_on: { mysql: { condition: service_healthy }, redis: { condition: service_healthy } }
+    volumes: [app_data:/data]
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: mysql+pymysql://propintel:propintel_pw@mysql:3306/propintel?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      JOB_BACKEND: celery
+      CHROMA_HOST: chroma
+    command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "-l", "info", "-c", "2"]
+    depends_on: [api, redis]
+    volumes: [app_data:/data]
+  beat:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [.env]
+    environment: { DATABASE_URL: "mysql+pymysql://propintel:propintel_pw@mysql:3306/propintel?charset=utf8mb4", REDIS_URL: "redis://redis:6379/0", JOB_BACKEND: celery }
+    command: ["celery", "-A", "app.workers.celery_app.celery_app", "beat", "-l", "info"]
+    depends_on: [redis]
+  prometheus:
+    profiles: ["monitoring"]
+    image: prom/prometheus:latest
+    volumes: ["./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+volumes: { mysql_data: {}, app_data: {}, chroma_data: {} }
